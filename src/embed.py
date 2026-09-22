@@ -1,6 +1,3 @@
-import sys
-sys.path.insert(0, "D:\\python_packages")
-
 import torch
 
 

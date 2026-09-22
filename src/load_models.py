@@ -1,20 +1,15 @@
-import sys
-sys.path.insert(0, "D:\\python_packages")
+from transformers import CLIPProcessor, CLIPModel, AutoProcessor, AutoModel
 
-import os
-os.environ["HF_HOME"] = "D:\\hf_cache"
-os.environ["TRANSFORMERS_CACHE"] = "D:\\hf_cache"
+from src.config import CLIP_MODEL_NAME, SIGLIP_MODEL_NAME
 
-from transformers import CLIPProcessor, CLIPModel
 
 def load_clip():
-    model = CLIPModel.from_pretrained("openai/clip-vit-base-patch32")
-    processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
+    model = CLIPModel.from_pretrained(CLIP_MODEL_NAME)
+    processor = CLIPProcessor.from_pretrained(CLIP_MODEL_NAME)
     return model, processor
 
-from transformers import AutoProcessor, AutoModel
 
 def load_siglip():
-    model = AutoModel.from_pretrained("google/siglip-base-patch16-224")
-    processor = AutoProcessor.from_pretrained("google/siglip-base-patch16-224")
+    model = AutoModel.from_pretrained(SIGLIP_MODEL_NAME)
+    processor = AutoProcessor.from_pretrained(SIGLIP_MODEL_NAME)
     return model, processor
